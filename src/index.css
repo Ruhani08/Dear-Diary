@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #FDF3F6;
+  --bg-card: #FFFDFB;
+  --bg-card-alt: #FCEBF0;
+  --bg-sidebar: #FBF0F4;
+  --accent: #D96B8A;
+  --accent-hover: #C55777;
+  --accent-soft: #FADCE5;
+  --secondary: #9C6B73;
+  --text-main: #4A3138;
+  --text-muted: #8B6B73;
+  --border-color: #F0CFD9;
+  --paper-line: #F5DFE6;
+  --font-body: 'Quicksand', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-size-base: 15px;
+  --card-radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-hand {
+  font-family: var(--font-hand), cursive;
+}
+
+.font-script {
+  font-family: 'Dancing Script', cursive;
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.diary-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--card-radius);
+  box-shadow: 0 8px 24px -10px rgba(120, 72, 86, 0.14), 0 2px 6px -2px rgba(120, 72, 86, 0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.diary-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -12px rgba(120, 72, 86, 0.2), 0 4px 10px -2px rgba(120, 72, 86, 0.08);
+}
+
+/* Paper textures */
+.paper-lined {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    var(--paper-line) 31px,
+    var(--paper-line) 32px
+  );
+  background-position: 0 10px;
+}
+
+.paper-dotted {
+  background-image: radial-gradient(var(--border-color) 1.3px, transparent 1.3px);
+  background-size: 20px 20px;
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(to right, var(--paper-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--paper-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.paper-gingham {
+  background-image:
+    linear-gradient(90deg, rgba(220, 140, 165, 0.09) 50%, transparent 50%),
+    linear-gradient(rgba(220, 140, 165, 0.09) 50%, transparent 50%);
+  background-size: 28px 28px;
+}
+
+/* Subtle paper grain background overlay */
+.bg-scrapbook-dots {
+  background-image: radial-gradient(var(--border-color) 0.9px, transparent 0.9px);
+  background-size: 26px 26px;
+}
+
+/* Torn paper bottom edge */
+.torn-edge {
+  position: relative;
+}
+.torn-edge::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 8px;
+  background-image: radial-gradient(circle at 6px 0px, transparent 5px, var(--bg-card) 5.5px);
+  background-size: 12px 8px;
+  pointer-events: none;
+}
+
+/* Washi tape patterns */
+.washi-pink-gingham {
+  background-color: rgba(250, 205, 218, 0.85);
+  background-image:
+    linear-gradient(90deg, rgba(226, 128, 158, 0.3) 50%, transparent 50%),
+    linear-gradient(rgba(226, 128, 158, 0.3) 50%, transparent 50%);
+  background-size: 14px 14px;
+}
+.washi-blush-dots {
+  background-color: rgba(248, 215, 224, 0.88);
+  background-image: radial-gradient(rgba(217, 107, 138, 0.45) 2px, transparent 2px);
+  background-size: 12px 12px;
+}
+.washi-sage-stripes {
+  background-color: rgba(216, 232, 220, 0.88);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(115, 152, 121, 0.25) 0px,
+    rgba(115, 152, 121, 0.25) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+.washi-lavender-stars {
+  background-color: rgba(230, 221, 245, 0.9);
+  background-image: radial-gradient(rgba(154, 120, 196, 0.45) 2px, transparent 2px);
+  background-size: 14px 14px;
+}
+.washi-cream-floral {
+  background-color: rgba(250, 240, 225, 0.9);
+  background-image: radial-gradient(rgba(212, 123, 142, 0.38) 2.5px, transparent 2.5px);
+  background-size: 16px 16px;
+}
+.washi-kraft-tape {
+  background-color: rgba(226, 202, 170, 0.88);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(160, 122, 85, 0.08) 0px,
+    rgba(160, 122, 85, 0.08) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+.washi-coquette-bows {
+  background-color: rgba(252, 226, 234, 0.9);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(217, 107, 138, 0.22) 0px,
+    rgba(217, 107, 138, 0.22) 4px,
+    transparent 4px,
+    transparent 10px
+  );
+}
+
+/* Rich text editor styling */
+.rich-editor-area:empty:before {
+  content: attr(data-placeholder);
+  color: var(--text-muted);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.rich-editor-area h2 {
+  font-family: var(--font-hand), cursive;
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin: 0.6rem 0 0.3rem;
+  color: var(--accent);
+}
+
+.rich-editor-area h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.rich-editor-area ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 0.4rem 0;
+}
+
+.rich-editor-area a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Custom cute scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4s ease-in-out infinite;
+}
