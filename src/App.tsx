@@ -3,55 +3,21 @@ import { DiaryProvider, useDiary } from './context/DiaryContext';
 import { Sidebar } from './components/common/Sidebar';
 import { ConfirmModal } from './components/common/ConfirmModal';
 import { ToastContainer } from './components/common/Toast';
+import { GlobalSearchModal } from './components/common/GlobalSearchModal';
+import { AuthScreen } from './components/auth/AuthScreen';
+import { OnboardingModal } from './components/auth/OnboardingModal';
+import { LocalMigrationBanner } from './components/auth/LocalMigrationBanner';
 import { HomePage } from './pages/HomePage';
-import { DailyJournalPage } from './pages/DailyJournalPage';
-import { CalendarPage } from './pages/CalendarPage';
-import { MoodTrackerPage } from './pages/MoodTrackerPage';
-import { GratitudePage } from './pages/GratitudePage';
-import { MemoryLanePage } from './pages/MemoryLanePage';
-import { GrowthCornerPage } from './pages/GrowthCornerPage';
-import { ScrapbookStudioPage } from './pages/ScrapbookStudioPage';
-import { WeeklyRecapPage } from './pages/WeeklyRecapPage';
-import { CollectionPage } from './pages/CollectionPage';
-import { CustomizationPage } from './pages/CustomizationPage';
-import { SettingsPage } from './pages/SettingsPage';
+import { DiaryHubPage } from './pages/hubs/DiaryHubPage';
+import { MemoriesHubPage } from './pages/hubs/MemoriesHubPage';
+import { CreateHubPage } from './pages/hubs/CreateHubPage';
+import { MySpaceHubPage } from './pages/hubs/MySpaceHubPage';
+import { ProfileSettingsPage } from './pages/hubs/ProfileSettingsPage';
 import { StickerGraphic } from './components/common/Decorations';
 
 const AppShell: React.FC = () => {
-  const { activePage, isLoading } = useDiary();
+  const { activePage, isLoading, authUser, offlineMode, isPasswordRecovery } = useDiary();
   const [collapsed, setCollapsed] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  const renderPage = () => {
-    switch (activePage) {
-      case 'home':
-        return <HomePage />;
-      case 'diary':
-        return <DailyJournalPage />;
-      case 'calendar':
-        return <CalendarPage />;
-      case 'mood':
-        return <MoodTrackerPage />;
-      case 'gratitude':
-        return <GratitudePage />;
-      case 'memories':
-        return <MemoryLanePage />;
-      case 'growth':
-        return <GrowthCornerPage />;
-      case 'scrapbook':
-        return <ScrapbookStudioPage />;
-      case 'recap':
-        return <WeeklyRecapPage />;
-      case 'collection':
-        return <CollectionPage />;
-      case 'customization':
-        return <CustomizationPage />;
-      case 'settings':
-        return <SettingsPage />;
-      default:
-        return <HomePage />;
-    }
-  };
 
   if (isLoading) {
     return (
@@ -64,19 +30,48 @@ const AppShell: React.FC = () => {
     );
   }
 
+  // Protected App Routes: require authenticated Supabase user OR explicit Offline Local Mode
+  if ((!authUser && !offlineMode) || isPasswordRecovery) {
+    return (
+      <>
+        <AuthScreen />
+        <ToastContainer />
+      </>
+    );
+  }
+
+  const renderPage = () => {
+    switch (activePage) {
+      case 'home':
+        return <HomePage />;
+      case 'diary':
+        return <DiaryHubPage />;
+      case 'memories':
+        return <MemoriesHubPage />;
+      case 'create':
+        return <CreateHubPage />;
+      case 'my-space':
+        return <MySpaceHubPage />;
+      case 'profile':
+        return <ProfileSettingsPage />;
+      default:
+        return <HomePage />;
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--bg-page)] bg-scrapbook-dots text-[var(--text-main)]">
-      <Sidebar
-        collapsed={collapsed}
-        onToggleCollapse={() => setCollapsed((c) => !c)}
-        mobileOpen={mobileOpen}
-        setMobileOpen={setMobileOpen}
-      />
+      <Sidebar collapsed={collapsed} onToggleCollapse={() => setCollapsed((c) => !c)} />
 
-      <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6">
-        <div className="max-w-7xl mx-auto">{renderPage()}</div>
+      <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-8">
+        <div className="max-w-6xl mx-auto">
+          <LocalMigrationBanner />
+          {renderPage()}
+        </div>
       </main>
 
+      <OnboardingModal />
+      <GlobalSearchModal />
       <ConfirmModal />
       <ToastContainer />
     </div>

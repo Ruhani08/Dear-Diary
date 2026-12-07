@@ -1,6 +1,7 @@
 import type {
   AffirmationItem,
   DailyWin,
+  DreamSectionId,
   EntryCategory,
   FutureLetter,
   GoalCategory,
@@ -319,15 +320,92 @@ export const ENTRY_CATEGORIES: EntryCategory[] = [
 ];
 
 export const MEMORY_CATEGORIES: { id: MemoryCategory; label: string; emoji: string; color: string }[] = [
-  { id: 'photo', label: 'Favourite Photos', emoji: '📸', color: '#E88FA5' },
-  { id: 'special-day', label: 'Special Days', emoji: '🎀', color: '#D47B8E' },
-  { id: 'birthday', label: 'Birthdays', emoji: '🎂', color: '#E59A6C' },
+  { id: 'photo', label: 'Photographs', emoji: '📸', color: '#E88FA5' },
+  { id: 'screenshot', label: 'Screenshots', emoji: '📱', color: '#8FA9C9' },
+  { id: 'outfit', label: 'Favourite Outfits', emoji: '👗', color: '#DF85A5' },
+  { id: 'college', label: 'College Memories', emoji: '🎓', color: '#82A68F' },
   { id: 'achievement', label: 'Achievements', emoji: '🏆', color: '#78A889' },
   { id: 'conversation', label: 'Conversations', emoji: '💬', color: '#8A9CC4' },
+  { id: 'ticket', label: 'Tickets & Receipts', emoji: '🎟️', color: '#C9986B' },
+  { id: 'moment', label: 'Everyday Moments', emoji: '🌸', color: '#E07B93' },
+  { id: 'voice', label: 'Voice Recordings', emoji: '🎙️', color: '#A586BF' },
+  { id: 'milestone', label: 'Milestones', emoji: '🌟', color: '#C9965B' },
   { id: 'song', label: 'Favourite Songs', emoji: '🎧', color: '#A38BC2' },
   { id: 'place', label: 'Places Visited', emoji: '🗺️', color: '#B3886B' },
-  { id: 'moment', label: 'Little Moments', emoji: '🌸', color: '#E07B93' },
-  { id: 'milestone', label: 'Milestones', emoji: '🌟', color: '#C9965B' },
+  { id: 'special-day', label: 'Special Days', emoji: '🎀', color: '#D47B8E' },
+  { id: 'birthday', label: 'Birthdays', emoji: '🎂', color: '#E59A6C' },
+];
+
+export const OPEN_WHEN_TEMPLATES: {
+  title: string;
+  conditionPrompt: string;
+  starterBody: string;
+  envelopeStyle: 'blush' | 'cream' | 'lavender' | 'sage' | 'vintage';
+}[] = [
+  {
+    title: 'Open when you feel lost',
+    conditionPrompt: 'When everything feels blurry or uncertain',
+    starterBody: 'Hey sweet soul,\n\nYou do not have to see the whole staircase right now. Remember how many times you figured things out even when you had no map at all...',
+    envelopeStyle: 'lavender',
+  },
+  {
+    title: 'Open when you achieve something',
+    conditionPrompt: 'When you hit a milestone or proud moment',
+    starterBody: 'LOOK AT YOU!! 🎉\n\nPlease do not rush past this win. Pause right now, smile, and let yourself feel genuinely proud of how hard you worked for this...',
+    envelopeStyle: 'blush',
+  },
+  {
+    title: 'Open when you miss someone',
+    conditionPrompt: 'When your heart aches for someone far away',
+    starterBody: 'Missing someone means you have loved deeply, and that is a tender superpower...',
+    envelopeStyle: 'cream',
+  },
+  {
+    title: 'Open when you feel proud of yourself',
+    conditionPrompt: 'When you recognize your own growth',
+    starterBody: 'I knew you had it in you. Write down what just happened so we never forget this feeling...',
+    envelopeStyle: 'sage',
+  },
+  {
+    title: 'Open when you are scared',
+    conditionPrompt: 'Right before something brave or unfamiliar',
+    starterBody: 'Your hands might be shaking, and that just means you care. Take three slow breaths—you have survived 100% of your scary days...',
+    envelopeStyle: 'blush',
+  },
+  {
+    title: 'Open when you need courage',
+    conditionPrompt: 'When you need a gentle push forward',
+    starterBody: 'You are allowed to be terrified and still take the step gently...',
+    envelopeStyle: 'vintage',
+  },
+  {
+    title: 'Open when you forget how far you’ve come',
+    conditionPrompt: 'When progress feels invisible',
+    starterBody: 'Compare yourself only to who you were a year ago—look at everything you have quietly outgrown and healed from...',
+    envelopeStyle: 'cream',
+  },
+];
+
+export const DREAM_SECTIONS: { id: DreamSectionId; label: string; emoji: string; prompt: string }[] = [
+  { id: 'places', label: 'Places I Want to Visit', emoji: '✈️', prompt: 'Cities, cafes, mountains, or quiet beaches...' },
+  { id: 'lifestyle', label: 'My Dream Lifestyle', emoji: '🏡', prompt: 'Morning routines, home vibes, pace of life...' },
+  { id: 'experiences', label: 'Things I Want to Experience', emoji: '🎡', prompt: 'Concerts, stargazing, pottery class...' },
+  { id: 'career', label: 'Career Dreams', emoji: '💼', prompt: 'Projects, roles, skills, creative impact...' },
+  { id: 'personal-goals', label: 'Personal Goals', emoji: '🌷', prompt: 'Habits, health, boundaries, self-growth...' },
+  { id: 'bucket-list', label: 'My Bucket List', emoji: '✨', prompt: 'Once-in-a-lifetime wishes & adventures...' },
+  { id: 'to-buy', label: 'Things I Want to Buy', emoji: '🛍️', prompt: 'Film camera, cozy chair, dream bag...' },
+  { id: 'to-have', label: 'Experiences I Want to Have', emoji: '🌙', prompt: 'Feelings, friendships, creative seasons...' },
+];
+
+export const MEMORY_STAMPS: { id: string; title: string; subtitle: string; stickerId: string }[] = [
+  { id: 'first-page', title: 'First Chapter', subtitle: 'Wrote your first diary page', stickerId: 'bow' },
+  { id: 'voice-keeper', title: 'Voice Keeper', subtitle: 'Saved a voice diary recording', stickerId: 'smiley' },
+  { id: 'museum-curator', title: 'Little Curator', subtitle: 'Saved 5 memories in the Museum', stickerId: 'stamp' },
+  { id: 'time-traveler', title: 'Time Traveler', subtitle: 'Sealed a Future Me letter or Time Capsule', stickerId: 'letter' },
+  { id: 'dream-weaver', title: 'Dream Weaver', subtitle: 'Added dreams to Dream Corner or Vision Board', stickerId: 'sparkle' },
+  { id: 'soundtrack-soul', title: 'Music Soul', subtitle: 'Added a song to Soundtrack of My Life', stickerId: 'star' },
+  { id: 'gratitude-bloom', title: 'Warm Heart', subtitle: 'Saved a Gratitude Journal card', stickerId: 'blossom' },
+  { id: 'scrapbook-artist', title: 'Paper Artist', subtitle: 'Created a custom Scrapbook page', stickerId: 'butterfly' },
 ];
 
 export const GOAL_CATEGORIES: { id: GoalCategory; label: string; emoji: string }[] = [
@@ -679,6 +757,8 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   userName: 'Bestie',
   diaryTitle: 'Dear Diary',
   welcomeSubtitle: 'A little space for everything that makes you, YOU.',
+  favoriteColor: '#D96B8A',
+  avatarUrl: '',
   themeId: 'pink-princess',
   darkMode: false,
   customBackgroundColor: '',

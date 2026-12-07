@@ -410,13 +410,19 @@ export async function exportScrapbookPageToPng(page: ScrapbookPage) {
 
 export function exportJsonBackup(payload: {
   preferences: UserPreferences;
-  data: Record<string, unknown>;
+  data: Record<string, unknown[]>;
 }) {
+  const counts: Record<string, number> = {};
+  for (const [key, val] of Object.entries(payload.data)) {
+    counts[key] = Array.isArray(val) ? val.length : 0;
+  }
+
   const json = JSON.stringify(
     {
       app: 'Dear Diary Digital Scrapbook',
-      version: 1,
+      version: 3,
       exportedAt: new Date().toISOString(),
+      includedCollections: counts,
       ...payload,
     },
     null,

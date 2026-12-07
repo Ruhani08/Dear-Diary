@@ -10,7 +10,7 @@ import { StickerGraphic } from '../components/common/Decorations';
 type CollectionTab = 'favourites' | 'pinned' | 'recent' | 'photos' | 'scrapbooks' | 'tags';
 
 export const CollectionPage: React.FC = () => {
-  const { entries, memories, scrapbooks, openEntryById, setActivePage, showToast } = useDiary();
+  const { entries, memories, scrapbooks, openEntryById, setActivePage, setCreateTab, showToast } = useDiary();
   const [tab, setTab] = useState<CollectionTab>('favourites');
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
@@ -187,7 +187,10 @@ export const CollectionPage: React.FC = () => {
             <div className="diary-card p-10 text-center space-y-3">
               <p className="text-sm text-[var(--text-muted)]">You haven&apos;t saved any custom scrapbook pages yet.</p>
               <button
-                onClick={() => setActivePage('scrapbook')}
+                onClick={() => {
+                  setCreateTab('scrapbook');
+                  setActivePage('create');
+                }}
                 className="px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold"
               >
                 Open Scrapbook Studio
@@ -210,7 +213,10 @@ export const CollectionPage: React.FC = () => {
                   </div>
                   <div className="flex gap-2 mt-4">
                     <button
-                      onClick={() => setActivePage('scrapbook')}
+                      onClick={() => {
+                  setCreateTab('scrapbook');
+                  setActivePage('create');
+                }}
                       className="flex-1 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold"
                     >
                       Open Studio
